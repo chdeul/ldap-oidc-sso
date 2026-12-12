@@ -5,7 +5,7 @@ This __Go__ application is a __light__ OpenID Connect SSO, $\color{red}{\large{s
 
 |Features| |
 |---|---|
-|* centralize login, logout <br>* connect to ldap directory (user info, password)<br>* embed static html,js,img (or not: custom)<br>* thus, login & logout pages could be customized<br>* password renew management by mail/smtp<br>* ldap scheme configuration<br>* TODO second factor mail code, BrowserID, ..<br>* TODO multiples predefined ui-themes<br>* health checks| ![wip](./openidc/oidc-ui/logo.png)|
+|* centralize login, logout <br>* connect to ldap directory (user info, password)<br>* embed static html,js,img<br>* thus, login & logout pages could be customized<br>* password renew management by mail/smtp<br>* ldap scheme configuration<br>* TODO second factor mail code, BrowserID, ..<br>* TODO multiples predefined ui-themes<br>* health checks| ![wip](./openidc/oidc-ui/logo.png)|
 
 ## Build
 
@@ -26,7 +26,7 @@ Full update
 
 ## Test
 
-Test with OpenIdConnect : Gitlab, Portainer-ce, Zitadel Clients
+Test with OpenIdConnect : Gitlab, Portainer-ce, Zitadel Clients  
 Test with Ldap : Openldap
 
 ## Install
@@ -35,17 +35,17 @@ Test with Ldap : Openldap
 * oidcsso.bin : executable
 * config.yml : configuration
 * custom / certificates and key : for HTTPS clients, server
-* openidc/oidc-ui / static css, img ... web pages
+* option: openidc/oidc-ui / static css, img ... web pages
 * note : on docker, mount volume for custom configuration files
 
 ## LDAP scheme managed
 
-See Ldap section of contiguration
+See Ldap section of configuration
 
 ## Custotomize UI
 
 Customize openidc/oidc-ui/*  (simple html, css, js, img)
-deploy bin with this directory of customized static files
+deploy .bin with this directory of customized static files
 and Set parameter "embedui" to false in configuration   
 ( or rebuild bin )
 
@@ -65,10 +65,9 @@ For OIDC tools
 * end_session_endpoint: https://pc.local/oidc/end_session
 * jwks_uri: https://pc.local/oidc/keys
  
-
 For supervision  : 
-* https://myhost/healthz/ready
-* https://myhost/healthz/live
+* https://pc.local/healthz/ready
+* https://pc.local/healthz/live
 
 # Configuration 
 
@@ -76,7 +75,7 @@ Into config.yml, localized into current workdir of processus
 
 ```yaml
 ### Configuration - Oidc SSO ###
-logging: Debug
+logging: Info
 logtime: false
 
  # Http Service 
@@ -144,7 +143,7 @@ openidc:
 
 ## Environment variables
 
-All parameters of config file can be overriden by env variable like :
+All parameters of config file can be overiden by env variable like :
 
 SSO_XXX_YYY_ZZZ,   example : SSO_OPENIDC_SERVER_CONTEXTPATH = /auth
 
