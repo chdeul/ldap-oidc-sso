@@ -17,7 +17,7 @@ server:
 smtp:
   ident: mailpit
   password: chdeul
-  host:  localhost   
+  host:  localhost
   port:  1025
 
 ldap:

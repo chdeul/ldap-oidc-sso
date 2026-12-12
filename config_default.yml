@@ -17,7 +17,7 @@ server:
 smtp:
   ident: mailpit
   password: mailpit
-  host:  localhost    # local mailpit
+  host:  localhost
   port:  1025
   # note: Auth SMTP Plain on StartTLS
 
