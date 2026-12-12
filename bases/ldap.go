@@ -49,7 +49,11 @@ func LdapGetUser(conn any, identifiant string) *obj.User {
 		return nil
 	}
 	rech := fmt.Sprintf(tools.Cfg.Ldap.Users.Search, identifiant)
-	return ldapSearchExpr(conn, rech)
+	user := ldapSearchExpr(conn, rech)
+	if user != nil {
+		user.MotDePasse = ""
+	}
+	return user
 }
 
 func LdapGetUserFromEmail(conn any, email string) *obj.User {
@@ -61,7 +65,11 @@ func LdapGetUserFromEmail(conn any, email string) *obj.User {
 	}
 	// Recherche sur mail
 	rech := fmt.Sprintf(tools.Cfg.Ldap.Users.SearchMail, email)
-	return ldapSearchExpr(conn, rech)
+	user := ldapSearchExpr(conn, rech)
+	if user != nil {
+		user.MotDePasse = ""
+	}
+	return user
 }
 
 func ldapSearchExpr(conn any, rech string) *obj.User {
