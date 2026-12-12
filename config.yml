@@ -1,0 +1,67 @@
+### Fichier de configuration - Oidc SSO ###
+logging: Debug
+logtime: false
+
+ # Http Service 
+server:
+  listenip: 0.0.0.0
+  port: 8095   
+  protocol: http
+  #certfile: custom/server-chain.crt
+  #keyfile: custom/server.key
+  usedurl: https://pc.local
+  tokensecret: MonPrecieux 
+  rootca: custom/rootCA.pem
+  insecure: false
+
+smtp:
+  ident: mailpit
+  password: chdeul
+  host:  localhost   
+  port:  1025
+
+ldap:
+  baseurl:     "ldap://localhost:389"
+  root:        "dc=ldap,dc=example,dc=org"
+  bind:        "cn=admin,dc=ldap,dc=example,dc=org"
+  password:    "admin123"
+  users:
+    search: "(&(objectClass=inetOrgPerson)(sn=%s))"
+    searchmail: "(&(objectClass=inetOrgPerson)(mail=%s))"
+    # 6 attributes in order: login is sn,  fullname is cn,  roles/profile is title
+    fields: "uid|sn|cn|mail|userPassword|title"   
+    path:   "ou=users"
+    scope:  Children   # Children ou BaseObject, SingleLevel, WholeSubtree      
+
+# Openid connect
+openidc: 
+  # Serve as SSO oidc  on UsedUrl
+  server:
+    contextpath: /oidc        # sso api context
+    ssouipath: /oidc/ui       # sso ui context
+    formlogin : /login.html   # sso login page
+    logoutpath: /logout.html  # default 
+    embedui: false
+    # Liste des clients autorisés à l'utiliser
+    registered:
+      - ident: agrements
+        secret: amboise
+        callback: https://pc.local/client/callback
+        frontlogout: https://pc.local/client/logout
+      - ident: gitlab
+        secret: MonPrecieux
+        callback : "https://pc.local/gitlab/users/auth/openid_connect/callback"
+        frontlogout: https://pc.local/gitlab/users/sign_out
+      - ident: frontal
+        secret: lusseaux
+        callback : "https://pc.local/frontal/callback"
+        frontlogout : "https://pc.local/frontal/logout"
+      - ident: portainer
+        secret: MonPortainer
+        callback : "https://pc.local/portainer/"
+        frontlogout: https://pc.local/portainer/#!/logout
+        
+# Logout 
+#        frontlogout: https://pc.local/client/logout
+#        postlogout:  https://localhost/agrem/vue/home
+

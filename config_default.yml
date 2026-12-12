@@ -1,0 +1,58 @@
+### Configuration - Oidc SSO ###
+logging: Info
+logtime: false
+
+ # Http Service 
+server:
+  listenip: 0.0.0.0
+  port: 8095   
+  protocol: http
+  #certfile: custom/server-chain.crt
+  #keyfile: custom/server.key
+  usedurl: https://pc.local
+  tokensecret: MyPreciousRing 
+  #rootca: custom/rootCA.pem
+  insecure: false
+
+smtp:
+  ident: mailpit
+  password: mailpit
+  host:  localhost    # local mailpit
+  port:  1025
+  # note: Auth SMTP Plain on StartTLS
+
+ldap:
+  url:      "ldap://localhost:389"
+  root:     "dc=ldap,dc=example,dc=org"
+  # bind password : used only for renew password, else anonymous access
+  bind:     "cn=admin,dc=ldap,dc=example,dc=org"
+  password: "admin123"
+  users:
+    search: "(&(objectClass=inetOrgPerson)(sn=%s))"
+    searchmail: "(&(objectClass=inetOrgPerson)(mail=%s))"
+    # 6 attributes in order: here login is sn,  fullname is cn,  roles/profile is title
+    fields: "uid|sn|cn|mail|userPassword|title"   
+    path:   "ou=users"
+    scope:  Children   # Children ou BaseObject, SingleLevel, WholeSubtree      
+
+# Openid connect
+openidc: 
+  # Serve as SSO oidc  on UsedUrl
+  server:
+    contextpath: /oidc        # sso api context
+    ssouipath: /oidc/ui       # sso ui context
+    formlogin : /login.html   # sso login page
+    logoutpath: /logout.html  # default 
+    postlogout:  https://pc.local/client/vue/home
+    embedui: true             # openidc/oidc-ui
+    # Clients list
+    registered:
+      - ident: client
+        secret: mysecretclientpass
+        callback: https://pc.local/client/callback
+        frontlogout: https://pc.local/client/logout
+        # postlogout:  https://localhost/agrem/vue/home
+
+# Oidc Managed scopes and claims :
+# scopes: openid, profile,  email,  role 
+# claims: Subject, Email, PreferredUsername, Name, Roles
