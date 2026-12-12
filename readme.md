@@ -26,7 +26,8 @@ Full update
 
 ## Test
 
-Test with Gitlab, Portainer-ce, Zitadel Clients
+Test with OpenIdConnect : Gitlab, Portainer-ce, Zitadel Clients
+Test with Ldap : Openldap
 
 ## Install
 
@@ -37,23 +38,33 @@ Test with Gitlab, Portainer-ce, Zitadel Clients
 * openidc/oidc-ui / static css, img ... web pages
 * note : on docker, mount volume for custom configuration files
 
-## LDAP managed
+## LDAP scheme managed
 
-For the moment, scheme used :
-ou=users class=inetOrgPerson  ( uid(username), cn (full_name), sn(username), mail, password )
+See Ldap section of contiguration
 
 ## Custotomize UI
 
 Customize openidc/oidc-ui/*  (simple html, css, js, img)
-Set embedui to false in configuration  ( or rebuild bin )
+deploy bin with this directory of customized static files
+and Set parameter "embedui" to false in configuration   
+( or rebuild bin )
 
 ## Http Endpoints
 
 Depending on the config.yml configuration, the available endpoints are:
 
 For OIDC tools
-* https://myhost/oidc/login.html
-* https://myhost/oidc/logout.html 
+* login and renew page: https://pc.local/oidc/login.html
+* logout page: https://pc.local/oidc/logout.html
+* issuer: https://pc.local/oidc/
+* authorization_endpoint: https://pc.local/oidc/authorize
+* token_endpoint: https://pc.local/oidc/oauth/token
+* introspection_endpoint: https://pc.local/oidc/oauth/introspect
+* userinfo_endpoint: https://pc.local/oidc/userinfo
+* revocation_endpoint: https://pc.local/oidc/revoke
+* end_session_endpoint: https://pc.local/oidc/end_session
+* jwks_uri: https://pc.local/oidc/keys
+ 
 
 For supervision  : 
 * https://myhost/healthz/ready
