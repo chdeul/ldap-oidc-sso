@@ -71,12 +71,9 @@ func ldapSearchExpr(conn any, rech string) *obj.User {
 	usersDnRoot := cfg.Users.Path + "," + cfg.Root
 
 	att := strings.Split(cfg.Users.Fields, "|")
-	if !tools.Assert(len(att) == 6, "Ref Ldap fields") {
+	if !tools.Assert(len(att) == 5, "Ref Ldap fields") {
 		return nil
 	}
-	// userPassword  replaced by dn !
-	att[4] = "dn" // "uid|sn|cn|mail|userPassword|title"
-
 	// Filter on objets of users, and this identifiant pattern
 	searchRequest := ldap.NewSearchRequest(usersDnRoot, scope(cfg.Users.Scope),
 		ldap.NeverDerefAliases, 0, 0, false, rech, att, nil)
@@ -97,7 +94,7 @@ func ldapSearchExpr(conn any, rech string) *obj.User {
 	}
 	// Get it
 	entry := sr.Entries[0]
-	tools.Check(len(entry.Attributes) == 6, "Ldap search att")
+	tools.Check(len(entry.Attributes) == 5, "Ldap search att")
 
 	// Get essentials attributes
 	user := obj.User{
@@ -105,8 +102,10 @@ func ldapSearchExpr(conn any, rech string) *obj.User {
 		Identifiant: entry.GetAttributeValue(att[1]),
 		NomComplet:  entry.GetAttributeValue(att[2]),
 		AdresseMail: entry.GetAttributeValue(att[3]),
-		MotDePasse:  entry.GetAttributeValue(att[4]), // fill with dn !
-		Roles:       entry.GetAttributeValue(att[5])}
+		Roles:       entry.GetAttributeValue(att[4])}
+
+	// userPassword not get,  replaced by dn !
+	user.MotDePasse = entry.DN
 	return &user
 }
 

@@ -106,8 +106,8 @@ ldap:
   users:
     search: "(&(objectClass=inetOrgPerson)(sn=%s))"
     searchmail: "(&(objectClass=inetOrgPerson)(mail=%s))"
-    # 6 attributes in order: login is sn,  fullname is cn,  roles/profile is title
-    fields: "uid|sn|cn|mail|userPassword|title"   
+    # 5 attributes in order: login is sn,  fullname is cn,  roles/profile is title
+    fields: "uid|sn|cn|mail|title"   
     path:   "ou=users"
     scope:  Children   # Children ou BaseObject, SingleLevel, WholeSubtree      
 
