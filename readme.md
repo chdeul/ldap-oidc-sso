@@ -3,15 +3,9 @@
 
 This __Go__ application is a __light__ OpenID Connect SSO, $\color{red}{\large{simple\ to\ configure}}$, and it is used to:
 
-* centralize login, logout
-* connect to ldap directory (user info, password)
-* embed static html,js,img (or not: custom)
-* thus, login & logout pages could be customized
-* password renew management by mail/smtp
-* ldap scheme configuration
-* TODO second factor mail code, BrowserID, ..
-* TODO multiples predefined ui-themes
-* health checks
+|Features| |
+|---|---|
+|* centralize login, logout <br>* connect to ldap directory (user info, password)<br>* embed static html,js,img (or not: custom)<br>* thus, login & logout pages could be customized<br>* password renew management by mail/smtp<br>* ldap scheme configuration<br>* TODO second factor mail code, BrowserID, ..<br>* TODO multiples predefined ui-themes<br>* health checks| ![wip](./openidc/oidc-ui/logo.png)|
 
 ## Build
 
