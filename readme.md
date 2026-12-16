@@ -26,7 +26,7 @@ Full update
 
 ## Test
 
-Test with OpenIdConnect : Gitlab, Portainer-ce, Zitadel Clients  
+Test with OpenIdConnect : Gitlab, Portainer-ce, Nextcloud, Forgejo, Zitadel Clients  
 Test with Ldap : Openldap
 
 ## Install
