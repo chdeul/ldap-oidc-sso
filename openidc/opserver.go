@@ -120,8 +120,10 @@ func registerClients() {
 
 	// Clients from config files
 	for _, cl := range tools.Cfg.Openidc.Server.Registered {
-		client := storage.WebClient(cl.Ident, cl.Secret, loginURLMaker, cl.Callback, cl.PostLogout, cl.FrontLogout)
-		storage.RegisterClients(client)
+		if cl.Secret != "" && cl.Callback != "" {
+			client := storage.WebClient(cl.Ident, cl.Secret, loginURLMaker, cl.Callback, cl.PostLogout, cl.FrontLogout)
+			storage.RegisterClients(client)
+		}
 	}
 }
 

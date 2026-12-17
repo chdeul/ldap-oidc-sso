@@ -133,12 +133,15 @@ openidc:
       - ident: portainer
         secret: MonPortainer
         callback : "https://pc.local/portainer/"
-        frontlogout: https://pc.local/portainer/#!/logout
-        
+        frontlogout: "https://pc.local/portainer/api/auth/logout"
+      - ident: nextcloud
+        frontlogout: "https://pc.local/nextcloud/index.php/apps/user_oidc/sls"
+       
 # Oidc Managed scopes and claims :
 # scopes: openid, profile, email, role 
 # claims: Subject, Email, PreferredUsername, Name, Roles
 
+# A registered service without secret and callback ==> only logout is managed
 ```
 
 ## Environment variables
