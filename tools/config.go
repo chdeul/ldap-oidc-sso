@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"reflect"
+	"strconv"
 	"strings"
 
 	"go.yaml.in/yaml/v4"
@@ -106,7 +107,8 @@ func LoadConfig(filepath string) {
 	err := LoadAnyConfig(filepath, &Cfg)
 	AssertError(err, "Load config fail %v", err)
 
-	loadEnvVars()
+	// Override by any env var
+	loadEnvVars(&Cfg)
 
 	// Normalisation des context path configuré  "/" => ""   "/toto" => "/toto"
 	if Cfg.Openidc.Server.ContextPath == "/" {
@@ -124,40 +126,109 @@ func LoadConfig(filepath string) {
 	SetLogLevel(Cfg.Logging)
 }
 
-func loadEnvVars() {
-	// Pour chaque option de config : surcharge si/par var env SSO_XXX_YYY_ZZZ = NewValue
-	walkCfgEnv(reflect.ValueOf(Cfg), "SSO")
+// Surchare la config avec des var d'env éventuelles
+func loadEnvVars(cfg *Config) {
+	walkObjEnv(reflect.ValueOf(cfg).Elem(), "RP")
 }
 
-func walkCfgEnv(v reflect.Value, prefix string) {
+// Traite un objet structure
+func walkObjEnv(v reflect.Value, prefix string) {
 
-	// Analyse une struct par reflexion
+	// comence par une structure
+	if v.Kind() != reflect.Struct {
+		fmt.Println("Wrong cfg object")
+		return
+	}
 	t := v.Type()
-	for i := 0; i < v.NumField(); i++ {
+
+	// Pour chaque champ
+	for i := range v.NumField() {
+
 		field := t.Field(i)
 		value := v.Field(i)
-		name := strings.ToUpper(field.Name) // UPPER case
-		if prefix != "" {
-			name = prefix + "_" + name // XXX_YYY
+
+		// Ignorer les champs non exportés
+		if !value.CanSet() {
+			fmt.Println("Wrong cfg on ", field.Name)
+			continue
 		}
-		// Si le champ est une struct, on parcourt ses champs à leur tour.
-		if value.Kind() == reflect.Struct {
-			walkCfgEnv(value, name)
-			continue
-		} else if value.Kind() == reflect.Slice || value.Kind() == reflect.Array {
-			for i := 0; i < value.Len(); i++ {
-				walkCfgEnv(value.Index(i), fmt.Sprintf("%s_%d", name, i))
-			}
-			continue
-		} else if v.CanInterface() {
-			// Valeur simple reprise de la var d'env
-			ve, ok := os.LookupEnv(name)
-			if ok { // si existe
-				value.SetString(ve)
-				fmt.Printf("%s: %v\n", name, value.String())
+		// nom de champ Prefixé
+		name := strings.ToUpper(field.Name)
+		if prefix != "" {
+			name = prefix + "_" + name
+		}
+		// Chacun
+		walkEltEnv(value, name)
+	}
+}
+
+// Traite une valeur
+func walkEltEnv(value reflect.Value, name string) {
+
+	switch value.Kind() {
+
+	// sous structure
+	case reflect.Struct:
+		walkObjEnv(value, name)
+
+	// liste, ou map
+	case reflect.Slice, reflect.Array:
+		for i := 0; i < value.Len(); i++ {
+			walkEltEnv(value.Index(i), fmt.Sprintf("%s_%d", name, i))
+		}
+	// Valeur simple
+	default:
+		// fmt.Println(name)
+		// Cherche si cette var d'env existe
+		if ve, ok := os.LookupEnv(name); ok {
+			// Range sa valeur dans la config
+			if err := setScalar(value, ve); err != nil {
+				fmt.Printf("Env cfg error on  %s: %v\n", name, err)
 			}
 		}
 	}
+}
+
+// Convertit une string d'env vers le type Go du champ.
+func setScalar(v reflect.Value, s string) error {
+
+	switch v.Kind() {
+
+	case reflect.String:
+		v.SetString(s)
+
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		n, err := strconv.ParseInt(s, 10, v.Type().Bits())
+		if err != nil {
+			return err
+		}
+		v.SetInt(n)
+
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		n, err := strconv.ParseUint(s, 10, v.Type().Bits())
+		if err != nil {
+			return err
+		}
+		v.SetUint(n)
+
+	case reflect.Float32, reflect.Float64:
+		f, err := strconv.ParseFloat(s, v.Type().Bits())
+		if err != nil {
+			return err
+		}
+		v.SetFloat(f)
+
+	case reflect.Bool:
+		b, err := strconv.ParseBool(s)
+		if err != nil {
+			return err
+		}
+		v.SetBool(b)
+
+	default:
+		return fmt.Errorf("Type non supporté: %s", v.Kind())
+	}
+	return nil
 }
 
 // Charge une configuration yaml

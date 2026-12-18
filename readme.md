@@ -149,7 +149,7 @@ openidc:
 All parameters of config file can be overiden by env variable like :
 
 SSO_XXX_YYY_ZZZ,   example : SSO_OPENIDC_SERVER_CONTEXTPATH = /auth
-
+SSO_XXX_#_EEE      for #th element of list  
 
 ## /oidc/.well-known/openid-configuration
 
