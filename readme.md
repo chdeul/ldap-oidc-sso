@@ -54,8 +54,8 @@ and Set parameter "embedui" to false in configuration
 Depending on the config.yml configuration, the available endpoints are:
 
 For OIDC tools
-* login and renew page: https://pc.local/oidc/login.html
-* logout page: https://pc.local/oidc/logout.html
+* login and renew page: https://pc.local/oidc/ui/login.html
+* logout page: https://pc.local/oidc/ui/logout.html
 * issuer: https://pc.local/oidc/
 * authorization_endpoint: https://pc.local/oidc/authorize
 * token_endpoint: https://pc.local/oidc/oauth/token
@@ -116,9 +116,9 @@ openidc:
   # Serve as SSO oidc  on UsedUrl
   server:
     contextpath: /oidc        # sso api context
-    ssouipath: /oidc/ui       # sso ui context
-    formlogin : /login.html   # sso login page
-    logoutpath: /logout.html  # default  
+    ssouipath:   /oidc/ui     # sso ui context
+    pagelogin :  /login.html  # sso login page
+    pagelogout:  /logout.html # default  
     # Client list
     registered:
       - ident: agrements

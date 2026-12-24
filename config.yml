@@ -1,5 +1,5 @@
-### Fichier de configuration - Oidc SSO ###
-logging: Debug
+### Configuration - Oidc SSO ###
+logging: Info
 logtime: false
 
  # Http Service 
@@ -10,25 +10,26 @@ server:
   #certfile: custom/server-chain.crt
   #keyfile: custom/server.key
   usedurl: https://pc.local
-  tokensecret: MonPrecieux 
-  rootca: custom/rootCA.pem
+  tokensecret: MyPreciousRing 
+  #rootca: custom/rootCA.pem
   insecure: false
 
-smtp:
+smtp:               # note: Auth SMTP Plain on StartTLS
   ident: mailpit
-  password: chdeul
+  password: mailpit
   host:  localhost
   port:  1025
-
+  
 ldap:
-  url:     "ldap://localhost:389"
-  root:        "dc=ldap,dc=example,dc=org"
-  bind:        "cn=admin,dc=ldap,dc=example,dc=org"
-  password:    "admin123"
+  url:      "ldap://localhost:389"
+  root:     "dc=ldap,dc=example,dc=org"
+  # bind password : used only for renew password, else anonymous access
+  bind:     "cn=admin,dc=ldap,dc=example,dc=org"
+  password: "admin123"
   users:
     search: "(&(objectClass=inetOrgPerson)(sn=%s))"
     searchmail: "(&(objectClass=inetOrgPerson)(mail=%s))"
-    # 5 attributes in order: login is sn,  fullname is cn,  roles/profile is title
+    # 5 attributes in order: here login is sn,  fullname is cn,  roles/profile is title
     fields: "uid|sn|cn|mail|title"   
     path:   "ou=users"
     scope:  Children   # Children ou BaseObject, SingleLevel, WholeSubtree      
@@ -41,27 +42,16 @@ openidc:
     ssouipath: /oidc/ui       # sso ui context
     formlogin : /login.html   # sso login page
     logoutpath: /logout.html  # default 
-    embedui: false
-    # Liste des clients autorisés à l'utiliser
+    postlogout:  https://pc.local/client/vue/home
+    embedui: true             # openidc/oidc-ui
+    # Clients list
     registered:
-      - ident: agrements
-        secret: amboise
+      - ident: client
+        secret: mysecretclientpass
         callback: https://pc.local/client/callback
         frontlogout: https://pc.local/client/logout
-      - ident: gitlab
-        secret: MonPrecieux
-        callback : "https://pc.local/gitlab/users/auth/openid_connect/callback"
-        frontlogout: https://pc.local/gitlab/users/sign_out
-      - ident: frontal
-        secret: lusseaux
-        callback : "https://pc.local/frontal/callback"
-        frontlogout : "https://pc.local/frontal/logout"
-      - ident: portainer
-        secret: MonPortainer
-        callback : "https://pc.local/portainer/"
-        frontlogout: https://pc.local/portainer/#!/logout
-        
-# Logout 
-#        frontlogout: https://pc.local/client/logout
-#        postlogout:  https://localhost/agrem/vue/home
+        # postlogout:  https://localhost/agrem/vue/home
 
+# Oidc Managed scopes and claims :
+# scopes: openid, profile,  email,  role 
+# claims: Subject, Email, PreferredUsername, Name, Roles

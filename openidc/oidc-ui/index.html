@@ -14,7 +14,8 @@
     <!-- logo icone -->
     <link rel="icon" type="image/x-icon" href="favicon.png">
 
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="oidcui.css">
+    <script src="index.js"></script>
 
 </head>
 
@@ -32,5 +33,17 @@
         <div class="info centre">
             <span class="message">Outil de gestion des droits, utilisateurs et projets</span>
         </div>
+        <form id="logged" hidden method="POST" action="./auth/logout">
+            <div class="centre"><span id="username"></span> connecté </div>
+            <input type="hidden" id="redirect" name="Redirect" value=""/>
+            <input type="hidden" id="global" name="Global" value="True"/>
+            <div class="centre">
+                <button type="submit" class="actif">Déconnexion</button> 
+            </div>
+        </form>
+        <div class="centre">
+           <button id="notlogged" type="button" class="actif"><a href="./login.html">Connexion</a></button> 
+        </div>
     </div>
+    <script>init()</script>
 </body>

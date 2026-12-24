@@ -40,8 +40,9 @@ type Config struct {
 		Server struct {
 			ContextPath string
 			SsoUiPath   string
-			FormLogin   string
-			LogoutPath  string
+			PageLogin   string
+			PageLogout  string
+			AgeCookie   string
 			EmbedUI     bool
 			Registered  []struct {
 				Ident       string

@@ -25,6 +25,9 @@ div {
     padding-top: 4px;
     padding-bottom: 4px;
 }
+a {
+    text-decoration: none;
+}
 .centre {
     /* alignement centré */
     width:100%;

@@ -72,7 +72,8 @@ func detecterArret(svr *http.Server) {
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, os.Interrupt)
 
-	tools.Info("Serveur web prêt : %s", tools.Cfg.Server.UsedUrl)
+	tools.Info("Serveur web prêt : %s", tools.Cfg.Server.UsedUrl+
+		tools.Cfg.Openidc.Server.ContextPath+"/auth/login")
 
 	<-stop // On attend le signal
 

@@ -14,7 +14,7 @@
     <!-- logo icone -->
     <link rel="icon" type="image/x-icon" href="favicon.png">
 
-    <link rel="stylesheet" href="logout.css">
+    <link rel="stylesheet" href="oidcui.css">
     <script src="logout.js"></script>
 
 </head>
@@ -27,10 +27,23 @@
         <div class="centre">
             <span class="titre">Agréments</span>
         </div>
+
         <div class="info centre">
             <span class="message">Connexion close</span>
         </div>
 
+        <!-- Formulaire 2 logout : Global, ou Local client -->
+        <form id="formulaire" method="POST" action="./auth/logout" onsubmit="return valider()" >
+
+            <input type="hidden" name="Global" value="true" />
+            <input type="hidden" name="Redirect" id="redirect" value="../index.html" />
+            <div class="centre">
+                <button type="submit" class="actif">Globale</button> 
+                <button type="button" class="actif"><a id="postlogout" href="./index.html">Fermer</a></button>
+            </div>
+
+        </form>
+        
         <!-- Message d'erreur Rouge -->
         <div class="centre error">
             <span id="msg-erreur"></span>

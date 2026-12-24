@@ -162,6 +162,31 @@ func (s *Storage) CheckUsernamePassword(username, password, id string) error {
 	return fmt.Errorf("username or password wrong")
 }
 
+// CheckUsername implements the `authenticate` interface of the login
+func (s *Storage) CheckUsername(username, id string) error {
+
+	s.lock.Lock()
+	defer s.lock.Unlock()
+	request, ok := s.authRequests[id]
+	if !ok {
+		return fmt.Errorf("request not found")
+	}
+
+	user := s.userStore.GetUserByID(username)
+	if user != nil {
+		// you'll be able to get more information about the user after the login
+		request.UserID = username
+
+		// you will have to change some state on the request to guide the user through possible multiple steps of the login process
+		// in this example we'll simply check the username / password and set a boolean to true
+		// therefore we will also just check this boolean if the request / login has been finished
+		request.done = true
+		request.authTime = time.Now()
+		return nil
+	}
+	return fmt.Errorf("username wrong")
+}
+
 func (s *Storage) CheckUsernamePasswordSimple(username, password string) error {
 
 	// fmt.Println("CheckUsernamePasswordSimple ", username)
