@@ -24,32 +24,41 @@ function init() {
     // document.getElementById("formulaire").requestSubmit();
  }
 
- function valider() {
+ async function valider() {
 
     // *** DO the frontlogout  ***
-    fetch( "./auth/logout" )
-    .then(response => response.json())
-    .then(data => {
-        // et récupère les clients frontlogout 
-        if ( data ) {
-            // Appelle "front Logout" des clients enregistrés du SSO 
-            for (const [clientid, frontlogout] of Object.entries(data))  {
-                if ( frontlogout ) {
-                    fetch(frontlogout)
-                    // sans gérer les erreurs  
-                }
-            }
-        }
-    })
-    .catch(error => {
-       console.error("Request failed:", error);
+ 
+    // Get logout-urls of all sso clients
+    const response = await fetch("/oidc/ui/auth/logout",{signal: AbortSignal.timeout(2000)});
+    if (!response.ok) {
        if ( !msg ) {
           // Message en rouge
           let err = document.getElementById("msg-erreur")
           err.innerHTML = "Logout incomplet"
         }
-    })
+       throw new Error(`Logout URLs: HTTP ${response.status}`);
+    }
+    // Call these urls,  wait all returns
+    const data = await response.json();
+    const results = await Promise.allSettled(
+        Object.entries(data ?? {})
+        .filter(([, url]) => url)
+        .map(async ([clientid, url]) => {
+            // Same origin (proxy) fetch : Cookies gérés
+            const response = await fetch(url,{signal: AbortSignal.timeout(2000),redirect:"manual",cache: "no-store"})
+            //console.log(clientid, "logout:", response.status)
+        })
+    )
+    // Log results ( timeout, ... )
+    for (const result of results) {
+        if (result.status === "rejected") {
+            console.error("Front logout failed:", result.reason);
+        }
+    }
+
     // Envoi le POST avec formdata : supprime la session globale
-    // Et redirige vers index.html ou plru 
+    // console.log("sso-ui logout : POST")
+
+    // Et redirige vers index.html ou post logout request url 
     return true
  }
