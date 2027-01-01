@@ -14,7 +14,7 @@ COPY oidcsso.bin /app/oidcsso.bin
 
 # ssl certificates, config yaml
 # COPY custom     /app/custom  
-COPY config_default.yml /app/config.yml
+COPY config.yml /app/config.yml
 # RUN ls -al /app
 
 # Possible volumes

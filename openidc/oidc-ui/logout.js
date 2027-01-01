@@ -20,10 +20,12 @@ function init() {
             pl.value = plru
          }
     }
-    // 
-    // document.getElementById("formulaire").requestSubmit();
+    // Formulaire caché : validé automatiquement 
+    document.getElementById("formulaire").requestSubmit();
  }
 
+ // Do Global logout : on all sso clients, call their frontlogout url
+ // and close sso global session 
  async function valider() {
 
     // *** DO the frontlogout  ***
@@ -55,10 +57,9 @@ function init() {
             console.error("Front logout failed:", result.reason);
         }
     }
-
-    // Envoi le POST avec formdata : supprime la session globale
     // console.log("sso-ui logout : POST")
 
+    // true : Envoi le POST avec formdata : supprime la session globale
     // Et redirige vers index.html ou post logout request url 
     return true
  }

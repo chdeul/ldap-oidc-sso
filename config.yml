@@ -40,9 +40,9 @@ openidc:
   server:
     contextpath: /oidc        # sso api context
     ssouipath: /oidc/ui       # sso ui context
-    formlogin : /login.html   # sso login page
-    logoutpath: /logout.html  # default 
-    postlogout:  https://pc.local/client/vue/home
+    pagelogin : /login.html   # sso login page
+    pagelogout: /logout.html  # default 
+    agecookie:  session   # or age in "seconds" 43200=12h
     embedui: true             # openidc/oidc-ui
     # Clients list
     registered:
