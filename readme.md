@@ -5,7 +5,7 @@ This __Go__ application is a __light__ OpenID Connect SSO, $\color{red}{\large{s
 
 |Features| |
 |---|---|
-|* centralize login, logout <br>* connect to ldap directory (user info, password)<br>* embed static html,js,img<br>* thus, login & logout pages could be customized<br>* password renew management by mail/smtp<br>* ldap scheme configuration<br>* TODO second factor mail code, BrowserID, ..<br>* TODO multiples predefined ui-themes<br>* health checks| ![wip](./openidc/oidc-ui/logo.png)|
+|* centralize login, logout <br>* connect to ldap directory (user info, password)<br>* embed static html,js,img<br>* thus, login & logout pages could be customized<br>* password renew management by mail/smtp<br>* ldap scheme configuration<br>* TODO second factor mail code, BrowserID, ..<br>* TODO multiples predefined ui-themes<br>* health checks<br>* in memory storage| ![wip](./openidc/oidc-ui/logo.png)|
 
 ## Build
 
@@ -66,7 +66,7 @@ For OIDC tools
 * jwks_uri: https://pc.local/oidc/keys
  
 For supervision  : 
-* https://pc.local/healthz/ready
+* https://pc.local/healthz/ready   (dump memory tables length on output)
 * https://pc.local/healthz/live
 
 # Configuration 
