@@ -10,6 +10,11 @@ import (
 type Health struct {
 	ready   atomic.Bool
 	started time.Time
+	data    ReadyObject
+}
+
+type ReadyObject interface {
+	Check() bool
 }
 
 // Liveness: cheap, no dependencies. Just "am I running?"
@@ -39,16 +44,21 @@ func (h *Health) readyHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Test acces ui
 
-	// test Cfg
+	// Test Cfg
 
-	// test smtp
+	// Test Smtp
+
+	// Dump storage memory to output
+	if !h.data.Check() {
+		h.ready.Store(false)
+	}
 
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(map[string]string{"status": "ready"})
 }
 
-func InitChecks() {
-	h := &Health{started: time.Now()}
+func InitChecks(s ReadyObject) {
+	h := &Health{started: time.Now(), data: s}
 	http.HandleFunc("/healthz/live", h.liveHandler)
 	http.HandleFunc("/healthz/ready", h.readyHandler)
 

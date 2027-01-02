@@ -61,6 +61,24 @@ type signingKey struct {
 	key       *rsa.PrivateKey
 }
 
+// Display memory usage of storage
+func (s *Storage) Check() bool {
+	s.lock.Lock()
+	defer s.lock.Unlock()
+
+	fmt.Println("Oidc Storage in memory =>")
+	fmt.Println("- authRequests:", len(s.authRequests))
+	fmt.Println("- codes:", len(s.codes))
+	fmt.Println("- tokens:", len(s.tokens))
+	fmt.Println("- clients:", len(s.clients))
+	fmt.Println("- services:", len(s.services))
+	fmt.Println("- refreshTokens:", len(s.refreshTokens))
+	fmt.Println("- deviceCodes:", len(s.deviceCodes))
+	fmt.Println("- userCodes:", len(s.userCodes))
+	fmt.Println("- serviceUsers:", len(s.serviceUsers))
+	return true
+}
+
 func (s *signingKey) SignatureAlgorithm() jose.SignatureAlgorithm {
 	// fmt.Println("Signature s.algorithm", s.algorithm)
 	return s.algorithm

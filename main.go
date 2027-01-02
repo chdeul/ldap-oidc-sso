@@ -39,7 +39,7 @@ func main() {
 	openidc.SetupSsoUi()
 
 	// health checks
-	tools.InitChecks()
+	tools.InitChecks(store)
 
 	// Serveur HTTP
 	svr := &http.Server{
